@@ -4,7 +4,6 @@
   // 运行时开关（可选）
   "debugLog": false,
   "permissionReviewLog": true,
-  "yoloMode": false,
 
   // 设计定位（重要）：
   //   只要有 write/edit/python3/node 的 allow，就等价于任意代码执行。
@@ -44,10 +43,10 @@
     "path_write": {
       "*": "allow",
       "~/.pi/agent/settings.json": "deny",
-      "~/.pi/agent/APPEND_SYSTEM.md": "deny",
+      "~/.pi/agent/APPEND_SYSTEM.md": "ask",
       "~/.pi/agent/extensions/pi-permission-system/*": "deny",
-      "~/.pi/agent/agents/*": "deny",
-      "~/.pi/agent/skills/*": "deny",
+      "~/.pi/agent/agents/*": "ask",
+      "~/.pi/agent/skills/*": "ask",
       "~/.bashrc": "deny",
       "~/.zshrc": "deny",
       "~/.profile": "deny",
@@ -190,7 +189,8 @@
 
     // 工作目录之外的访问仍然询问
     "external_directory": {
-      "*": "ask"
+      "*": "ask",
+      "/tmp/": "allow"
     }
   }
 }
