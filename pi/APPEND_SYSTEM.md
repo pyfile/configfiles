@@ -8,12 +8,12 @@ lead the `prompt` with the mode name so the child knows its thoroughness level.
 | :--- | :--- | :--- | :--- |
 | Quick | Known target: fast targeted lookup of a specific file, symbol, or fact | `low` | 8 |
 | Medium | General exploration: understand an area, trace a flow, survey options | `high` | 16 |
-| Very thorough | Comprehensive analysis: complex cross-module investigation, full impact or dependency audit | `max` | 20 |
+| Very thorough | Comprehensive analysis: complex cross-module investigation, full impact or dependency audit | `max` | omit (unlimited) |
 
 Spawn syntax:
 
 ```text
-subagent({ subagent_type: "Explore", model: "qoder-team/dfmodel", thinking: <from table>, max_turns: <from table>, prompt: "<Mode>: <task>", description: "<short label>" })
+subagent({ subagent_type: "Explore", model: "qoder-team/dfmodel", thinking: <from table>, max_turns: <from table; omit parameter for Very thorough>, prompt: "<Mode>: <task>", description: "<short label>" })
 ```
 
 ## Web search routing (mandatory)
