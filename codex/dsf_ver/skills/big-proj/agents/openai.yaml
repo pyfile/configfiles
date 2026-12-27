@@ -1,0 +1,7 @@
+interface:
+  display_name: "Big Proj Mode"
+  short_description: "Main model directs; workers, reviewers, and taster execute"
+  default_prompt: "$big-proj <在此填入大工程任务目标与范围>"
+
+policy:
+  allow_implicit_invocation: false

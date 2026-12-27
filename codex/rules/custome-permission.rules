@@ -1,0 +1,18 @@
+# custome-permission.rules
+# Codex merges matched rules by MOST RESTRICTIVE decision (forbidden > prompt > allow),
+# so prompt rules stay limited to a small high-signal set.
+
+# --- Hard deny: disk wipe & git history rewrite ---
+for cmd in ["mkfs", "mkfs.ext2", "mkfs.ext3", "mkfs.ext4", "mkfs.xfs", "mkfs.btrfs", "mkfs.vfat", "mkfs.ntfs", "mkfs.bfs", "fdisk", "parted", "wipefs"]:
+    prefix_rule(pattern=[cmd], decision="forbidden", justification="Disk formatting or partitioning is forbidden")
+prefix_rule(pattern=["git", "filter-branch"], decision="forbidden", justification="Rewriting git history is forbidden")
+prefix_rule(pattern=["git", "filter-repo"], decision="forbidden", justification="Rewriting git history is forbidden")
+
+# --- Prompt: small, high-signal set ---
+prefix_rule(pattern=["sudo"], decision="prompt")
+prefix_rule(pattern=["git", "push"], decision="prompt")
+prefix_rule(pattern=["git", "reset"], decision="prompt")
+prefix_rule(pattern=["git", "clean"], decision="prompt")
+prefix_rule(pattern=["git", "rebase"], decision="prompt")
+prefix_rule(pattern=["shred"], decision="prompt")
+prefix_rule(pattern=["dd"], decision="prompt")

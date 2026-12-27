@@ -1,0 +1,56 @@
+# Usage: codex -p p  (loads ~/.codex/p.config.toml on top of config.toml)
+# Granular approvals: prompt on sandbox violations & matching execpolicy rules only;
+# suppress proactive request_permissions / skill_approval popups.
+approval_policy = { granular = { sandbox_approval = true, rules = true, mcp_elicitations = true, request_permissions = false, skill_approval = false } }
+default_permissions = "p"
+
+[permissions.p]
+extends = ":workspace"
+glob_scan_max_depth = 4
+
+# Secret files: denied from reading (templates like .env.example stay readable)
+deny_read = [
+  "**/.env",
+  "**/.env.local",
+  "**/.env.production",
+  "**/.env.development",
+  "**/.env.staging",
+  "**/.env.test",
+  "**/id_rsa*",
+  "**/id_ed25519*",
+  "**/*.pem",
+  "**/*.key",
+  "**/*.p12",
+]
+
+[permissions.p.network]
+enabled = true
+
+[permissions.p.filesystem]
+# Credentials / private keys: no access at all
+"~/.ssh" = "none"
+"~/.aws" = "none"
+"~/.gnupg" = "none"
+"~/.kube" = "none"
+"~/.config/gcloud" = "none"
+"~/.config/gh" = "none"
+"~/.docker/config.json" = "none"
+"~/.netrc" = "none"
+"~/.git-credentials" = "none"
+"~/.npmrc" = "none"
+"~/.pypirc" = "none"
+"~/.pi/agent/auth.json" = "none"
+"~/.codex/auth.json" = "none"
+
+# Shell rc & permission config itself: hard read-only
+"~/.bashrc" = "read"
+"~/.zshrc" = "read"
+"~/.profile" = "read"
+"~/.bash_profile" = "read"
+"~/.codex/config.toml" = "read"
+"~/.codex/p.config.toml" = "read"
+"~/.codex/rules" = "read"
+
+# Readable normally; edits trigger native approval prompt outside writable sandbox
+"~/.codex/AGENTS.md" = "read"
+"~/.codex/agents" = "read"
