@@ -1,9 +1,7 @@
-# Usage: codex -p p  (loads ~/.codex/p.config.toml on top of config.toml)
-# Granular approvals: prompt on sandbox violations & matching execpolicy rules only;
-# suppress proactive request_permissions / skill_approval popups.
 approval_policy = { granular = { sandbox_approval = true, rules = true, mcp_elicitations = true, request_permissions = false, skill_approval = false } }
 default_permissions = "p"
 
+# Merged permission profile "p" from p.config.toml
 [permissions.p]
 extends = ":workspace"
 glob_scan_max_depth = 4

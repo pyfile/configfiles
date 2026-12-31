@@ -2,9 +2,9 @@
 - Call `spawn_agent` directly at top level, NEVER inside `functions.exec` (collaboration tools do not exist in `tools.*`). Valid params: `task_name` (lowercase letters, digits, underscores), `agent_type`, `message` (self-contained), `fork_turns` (`"none"` for fresh context), and optional `model`/`reasoning_effort`. Never pass `thinking`, `max_turns`, `prompt`, or `description` (schema errors).
 - Concurrency: max 4 total slots including you -> at most 3 subagents actively running at once. Before launching more than 3, spawn 3 first, then use `list_agents` and start remaining ones as running slots free up. `followup_task` on a finished agent also occupies a slot while running — use `followup_task` for same-topic follow-ups, `spawn_agent` for independent new tasks.
 
-## Explore subagent modes (mandatory)
+## Explore subagent modes
 
-Delegate read-only codebase exploration (finding files/symbols, tracing flows, surveying an area, dependency/impact analysis) to the built-in `explorer` role. Pick a mode, then spawn with `fork_turns: "none"`, `model: "qoder-team/dfmodel"`, and the matching `reasoning_effort`; start `message` with the mode name and the budget instruction:
+By default, do read-only codebase exploration yourself by reading and searching directly. When you choose to spawn an `explorer` subagent, pick a mode by task type, then spawn with `fork_turns: "none"`, `model: "qoder-team/dfmodel"`, and the matching `reasoning_effort`; start `message` with the mode name and the budget instruction:
 
 | Mode | Task type | `reasoning_effort` | Budget text to include in `message` |
 | :--- | :--- | :--- | :--- |
